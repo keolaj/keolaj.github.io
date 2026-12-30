@@ -4,7 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "predeploy": "yarn run build",
+    "sync:yolahboy": "node scripts/sync-yolahboy.mjs",
+    "predev": "npm run sync:yolahboy",
+    "prebuild": "npm run sync:yolahboy",
+    "predeploy": "npm run build",
     "deploy": "gh-pages -d dist",
     "dev": "vite",
     "build": "tsc -b && vite build",

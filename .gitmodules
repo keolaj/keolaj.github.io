@@ -1,0 +1,3 @@
+[submodule "vendor/yolahboy-debugger"]
+	path = vendor/yolahboy-debugger
+	url = https://github.com/keolaj/yolahboy-debugger.git

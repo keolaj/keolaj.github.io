@@ -12,6 +12,13 @@ dist
 dist-ssr
 *.local
 
+# Generated from vendor/yolahboy-debugger submodule via scripts/sync-yolahboy.mjs
+public/yolahboy/dist/
+public/yolahboy/audio-worklet.js
+public/yolahboy/debugger.css
+public/yolahboy/index.html
+public/yolahboy/yolahboy-player.js
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

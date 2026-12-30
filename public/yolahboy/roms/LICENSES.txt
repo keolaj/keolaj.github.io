@@ -1,0 +1,27 @@
+Bundled Open-Source Bootrom & Homebrew Game Boy ROMs
+====================================================
+
+1. Bootix DMG Bootrom (`bootrom/bootix_dmg.bin`)
+   - Author: Ashiepaws
+   - Source: https://github.com/Ashiepaws/Bootix
+   - License: CC0-1.0 (Public Domain)
+
+2. Tobu Tobu Girl (`roms/tobu.gb`)
+   - Developer: Tangram Games (Simon Larsen, Lukas Lund, et al.)
+   - Source: https://github.com/SimonLarsen/tobutobugirl
+   - License: MIT (code) / CC BY 4.0 (assets)
+
+3. Porklike GB (`roms/porklike.gb`)
+   - Developer: Ben Smith (binji)
+   - Source: https://github.com/gbdev/database/tree/master/entries/porklike-gb
+   - License: MIT
+
+4. 2048gb (`roms/2048.gb`)
+   - Developer: Sanqui
+   - Source: https://github.com/Sanqui/2048-gb
+   - License: Zlib
+
+5. Snake (`roms/snake.gb`)
+   - Developer: Yvar de Goffau
+   - Source: https://github.com/Yvar-deGoffau/GBSnake
+   - License: WTFPL-2.0
