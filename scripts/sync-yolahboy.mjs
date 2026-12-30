@@ -62,6 +62,7 @@ playerJs = replaceOnce(
 \t\tthis._boundLoop = this._loop.bind(this);
 \t\tthis._boundPageHide = () => this.saveBatteryRam();
 \t\tthis._boundUnlockAudio = this._unlockAudio.bind(this);
+\t\tthis._lastTilesRender = 0;
 \t}
 
 \tasync init() {
@@ -151,6 +152,26 @@ playerJs = replaceOnce(
 	'destroy listeners'
 );
 
+playerJs = replaceOnce(
+	playerJs,
+	`\t\tif (framesRun > 0) {
+\t\t\tthis._renderFrame();
+\t\t\tthis.renderTiles();
+\t\t\tthis.fpsFrames += framesRun;
+\t\t\tthis.onFrame();
+\t\t}`,
+	`\t\tif (framesRun > 0) {
+\t\t\tthis._renderFrame();
+\t\t\tif (now - this._lastTilesRender >= 100) {
+\t\t\t\tthis._lastTilesRender = now;
+\t\t\t\tthis.renderTiles();
+\t\t\t}
+\t\t\tthis.fpsFrames += framesRun;
+\t\t\tthis.onFrame();
+\t\t}`,
+	'throttle tiles render'
+);
+
 fs.writeFileSync(path.join(dstDir, 'yolahboy-player.js'), playerJs, 'utf8');
 
 // Layer bundled Bootix bootrom auto-boot + homebrew ROM switcher onto index.html
@@ -228,6 +249,39 @@ indexHtml = replaceOnce(
 \t\tconst initialOption = demoRomSelect.options[demoRomSelect.selectedIndex];
 \t\tawait loadBundledRom(demoRomSelect.value, initialOption ? initialOption.textContent : 'tobu.gb');`,
 	'auto-boot hook'
+);
+
+indexHtml = replaceOnce(
+	indexHtml,
+	`\t\t\tif (activeTab === 'ram') {
+\t\t\t\tconst snap = player.snapshotMemory();
+\t\t\t\tif (snap) cachedMem.set(snap);
+\t\t\t\trenderRamViewport();
+\t\t\t}`,
+	`\t\t\tif (activeTab === 'ram') {
+\t\t\t\tif (!player.running) {
+\t\t\t\t\tconst snap = player.snapshotMemory();
+\t\t\t\t\tif (snap) cachedMem.set(snap);
+\t\t\t\t\trenderRamViewport();
+\t\t\t\t} else if (force) {
+\t\t\t\t\trenderRamViewport();
+\t\t\t\t}
+\t\t\t}`,
+	'ram refresh only when paused'
+);
+
+indexHtml = replaceOnce(
+	indexHtml,
+	`\t\tconst initialOption = demoRomSelect.options[demoRomSelect.selectedIndex];
+\t\tawait loadBundledRom(demoRomSelect.value, initialOption ? initialOption.textContent : 'tobu.gb');`,
+	`\t\tif (window.matchMedia && window.matchMedia('(max-width: 980px)').matches) {
+\t\t\tconst controlsTab = document.querySelector('.tab-btn[data-tab="controls"]');
+\t\t\tif (controlsTab) controlsTab.click();
+\t\t}
+
+\t\tconst initialOption = demoRomSelect.options[demoRomSelect.selectedIndex];
+\t\tawait loadBundledRom(demoRomSelect.value, initialOption ? initialOption.textContent : 'tobu.gb');`,
+	'mobile default controls tab'
 );
 
 fs.writeFileSync(path.join(dstDir, 'index.html'), indexHtml, 'utf8');
