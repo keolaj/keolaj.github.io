@@ -15,15 +15,102 @@ if (!fs.existsSync(path.join(srcDir, 'dist', 'yolahboy.wasm'))) {
 
 fs.mkdirSync(path.join(dstDir, 'dist'), { recursive: true });
 
-// Copy untouched runtime/style assets directly from the submodule
+// Copy untouched runtime assets directly from the submodule
 for (const rel of [
 	'dist/yolahboy.js',
 	'dist/yolahboy.wasm',
 	'audio-worklet.js',
-	'debugger.css',
 ]) {
 	fs.copyFileSync(path.join(srcDir, rel), path.join(dstDir, rel));
 }
+
+// Layer mobile/iOS layout improvements onto debugger.css:
+// place SCREEN first and CONTROLS (tabs) directly beneath it with Game Boy touch ergonomics.
+let debuggerCss = fs
+	.readFileSync(path.join(srcDir, 'debugger.css'), 'utf8')
+	.replace(/\r\n/g, '\n');
+
+debuggerCss += `
+/* Portfolio mobile / iOS layout: screen on top, touch controls directly beneath */
+@media (max-width: 980px) {
+	.window-chrome {
+		height: auto;
+		min-height: 30px;
+		padding: 6px 8px;
+		flex-wrap: wrap;
+		gap: 6px 10px;
+	}
+	.window-meta {
+		flex-wrap: wrap;
+		gap: 6px 8px;
+	}
+	.panel-screen { order: 1; }
+	.panel-tabs { order: 2; min-height: 0; }
+	.panel-debugger { order: 3; }
+	.panel-tiles { order: 4; }
+	.panel-instructions { order: 5; min-height: 320px; }
+	.tab-bar {
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+	#tab-ram.active, #tab-log.active {
+		min-height: 260px;
+	}
+
+	#gb-screen {
+		width: min(320px, 100%);
+		height: auto;
+		aspect-ratio: 160 / 144;
+	}
+
+	.controls-body {
+		padding: 14px 16px;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 14px 12px;
+		-webkit-touch-callout: none;
+		-webkit-user-select: none;
+	}
+	.controls-body button {
+		-webkit-touch-callout: none;
+		-webkit-user-select: none;
+		touch-action: manipulation;
+	}
+	.dpad {
+		order: 1;
+		grid-template-columns: repeat(3, 44px);
+		grid-template-rows: repeat(3, 44px);
+		gap: 4px;
+	}
+	.ab-pad {
+		order: 2;
+		gap: 14px;
+		align-items: center;
+	}
+	.ab-pad button {
+		width: 56px;
+		height: 56px;
+		font-size: 15px;
+	}
+	.meta-pad {
+		order: 3;
+		flex-basis: 100%;
+		padding-top: 2px;
+	}
+	.meta-pad .meta-btns {
+		gap: 14px;
+	}
+	.meta-pad button {
+		padding: 8px 18px;
+		font-size: 11px;
+	}
+	.keymap-legend {
+		display: none;
+	}
+}
+`;
+
+fs.writeFileSync(path.join(dstDir, 'debugger.css'), debuggerCss, 'utf8');
 
 function replaceOnce(source, target, replacement, label) {
 	if (!source.includes(target)) {
@@ -275,8 +362,9 @@ indexHtml = replaceOnce(
 	`\t\tconst initialOption = demoRomSelect.options[demoRomSelect.selectedIndex];
 \t\tawait loadBundledRom(demoRomSelect.value, initialOption ? initialOption.textContent : 'tobu.gb');`,
 	`\t\tif (window.matchMedia && window.matchMedia('(max-width: 980px)').matches) {
-\t\t\tconst controlsTab = document.querySelector('.tab-btn[data-tab="controls"]');
-\t\t\tif (controlsTab) controlsTab.click();
+\t\t\tactiveTab = 'controls';
+\t\t\tfor (const b of document.querySelectorAll('.tab-btn')) b.classList.toggle('active', b.dataset.tab === 'controls');
+\t\t\tfor (const p of document.querySelectorAll('.tab-pane')) p.classList.toggle('active', p.id === 'tab-controls');
 \t\t}
 
 \t\tconst initialOption = demoRomSelect.options[demoRomSelect.selectedIndex];

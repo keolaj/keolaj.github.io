@@ -238,6 +238,7 @@ a:hover {
 	display: flex;
 	flex-direction: column;
 	min-height: 100vh;
+	min-height: 100dvh;
 }
 
 .topbar {
@@ -341,6 +342,12 @@ a:hover {
 	margin-bottom: 0;
 }
 
+@media (max-width: 980px) {
+	.debugger-embed {
+		min-height: 0;
+	}
+}
+
 @media (max-width: 640px) {
 	.home-shell {
 		padding: 32px 16px 56px;
@@ -351,7 +358,7 @@ a:hover {
 	.project-actions {
 		justify-content: space-between;
 	}
-	.debugger-stage {
-		padding: 10px;
+	.topbar {
+		padding: 8px 12px;
 	}
 }
