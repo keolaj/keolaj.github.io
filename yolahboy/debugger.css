@@ -754,3 +754,81 @@ input[type="range"] {
 	.panel-tabs { min-height: 280px; }
 	.panel-instructions { min-height: 320px; }
 }
+
+/* Portfolio mobile / iOS layout: screen on top, touch controls directly beneath */
+@media (max-width: 980px) {
+	.window-chrome {
+		height: auto;
+		min-height: 30px;
+		padding: 6px 8px;
+		flex-wrap: wrap;
+		gap: 6px 10px;
+	}
+	.window-meta {
+		flex-wrap: wrap;
+		gap: 6px 8px;
+	}
+	.panel-screen { order: 1; }
+	.panel-tabs { order: 2; min-height: 0; }
+	.panel-debugger { order: 3; }
+	.panel-tiles { order: 4; }
+	.panel-instructions { order: 5; min-height: 320px; }
+	.tab-bar {
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+	#tab-ram.active, #tab-log.active {
+		min-height: 260px;
+	}
+
+	#gb-screen {
+		width: min(320px, 100%);
+		height: auto;
+		aspect-ratio: 160 / 144;
+	}
+
+	.controls-body {
+		padding: 14px 16px;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 14px 12px;
+		-webkit-touch-callout: none;
+		-webkit-user-select: none;
+	}
+	.controls-body button {
+		-webkit-touch-callout: none;
+		-webkit-user-select: none;
+		touch-action: manipulation;
+	}
+	.dpad {
+		order: 1;
+		grid-template-columns: repeat(3, 44px);
+		grid-template-rows: repeat(3, 44px);
+		gap: 4px;
+	}
+	.ab-pad {
+		order: 2;
+		gap: 14px;
+		align-items: center;
+	}
+	.ab-pad button {
+		width: 56px;
+		height: 56px;
+		font-size: 15px;
+	}
+	.meta-pad {
+		order: 3;
+		flex-basis: 100%;
+		padding-top: 2px;
+	}
+	.meta-pad .meta-btns {
+		gap: 14px;
+	}
+	.meta-pad button {
+		padding: 8px 18px;
+		font-size: 11px;
+	}
+	.keymap-legend {
+		display: none;
+	}
+}

@@ -566,8 +566,9 @@
 		});
 
 		if (window.matchMedia && window.matchMedia('(max-width: 980px)').matches) {
-			const controlsTab = document.querySelector('.tab-btn[data-tab="controls"]');
-			if (controlsTab) controlsTab.click();
+			activeTab = 'controls';
+			for (const b of document.querySelectorAll('.tab-btn')) b.classList.toggle('active', b.dataset.tab === 'controls');
+			for (const p of document.querySelectorAll('.tab-pane')) p.classList.toggle('active', p.id === 'tab-controls');
 		}
 
 		const initialOption = demoRomSelect.options[demoRomSelect.selectedIndex];
