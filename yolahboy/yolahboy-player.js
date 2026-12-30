@@ -112,6 +112,7 @@ export class YolahBoyPlayer {
 		this._boundLoop = this._loop.bind(this);
 		this._boundPageHide = () => this.saveBatteryRam();
 		this._boundUnlockAudio = this._unlockAudio.bind(this);
+		this._lastTilesRender = 0;
 	}
 
 	async init() {
@@ -603,7 +604,10 @@ export class YolahBoyPlayer {
 
 		if (framesRun > 0) {
 			this._renderFrame();
-			this.renderTiles();
+			if (now - this._lastTilesRender >= 100) {
+				this._lastTilesRender = now;
+				this.renderTiles();
+			}
 			this.fpsFrames += framesRun;
 			this.onFrame();
 		}

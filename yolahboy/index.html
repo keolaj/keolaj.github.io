@@ -476,9 +476,13 @@
 			renderInstructions(st.pc);
 
 			if (activeTab === 'ram') {
-				const snap = player.snapshotMemory();
-				if (snap) cachedMem.set(snap);
-				renderRamViewport();
+				if (!player.running) {
+					const snap = player.snapshotMemory();
+					if (snap) cachedMem.set(snap);
+					renderRamViewport();
+				} else if (force) {
+					renderRamViewport();
+				}
 			} else if (activeTab === 'gpu') {
 				renderGpuTab(st);
 			} else if (activeTab === 'cartridge') {
@@ -560,6 +564,11 @@
 			loadBundledRom(demoRomSelect.value, opt ? opt.textContent : '');
 			demoRomSelect.blur();
 		});
+
+		if (window.matchMedia && window.matchMedia('(max-width: 980px)').matches) {
+			const controlsTab = document.querySelector('.tab-btn[data-tab="controls"]');
+			if (controlsTab) controlsTab.click();
+		}
 
 		const initialOption = demoRomSelect.options[demoRomSelect.selectedIndex];
 		await loadBundledRom(demoRomSelect.value, initialOption ? initialOption.textContent : 'tobu.gb');
