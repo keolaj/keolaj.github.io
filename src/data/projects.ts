@@ -19,7 +19,7 @@ export interface ProjectEntry {
 }
 
 export const SITE = {
-	name: 'Keola Jarvegren',
+	name: 'Solomon Keola Jarvegren',
 	handle: 'keolaj',
 	location: 'Seattle, WA',
 	github: 'https://github.com/keolaj',
